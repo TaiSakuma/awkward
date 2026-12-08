@@ -632,6 +632,10 @@ class Array(NDArrayOperatorsMixin, Iterable, Sized):
 
         (Some fields may have different depths than others, which is why they
         are not counted.)
+
+        If the array contains #ak.types.UnionType data whose contents have
+        different depths, the number of dimensions is not defined and the
+        return value is `-1`.
         """
         return self._layout.purelist_depth
 
